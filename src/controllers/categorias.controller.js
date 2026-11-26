@@ -1,4 +1,3 @@
-// Controller de categorias: traduz HTTP (req/res) para chamadas ao service.
 import * as categoriasService from '../services/categorias.service.js';
 
 export async function listar(req, res) {

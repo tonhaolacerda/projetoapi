@@ -1,4 +1,3 @@
-// Controller de lançamentos: traduz HTTP (req/res) para chamadas ao service.
 import * as lancamentosService from '../services/lancamentos.service.js';
 
 export async function listar(req, res) {

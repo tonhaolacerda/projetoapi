@@ -1,4 +1,3 @@
-// Agrupa todas as rotas da API.
 import { Router } from 'express';
 import contasRoutes from './contas.routes.js';
 import categoriasRoutes from './categorias.routes.js';

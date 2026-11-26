@@ -1,5 +1,3 @@
-// Controller de contas: traduz HTTP (req/res) para chamadas ao service.
-// No Express 5, erros lançados em funções async chegam automaticamente ao middleware de erro.
 import * as contasService from '../services/contas.service.js';
 
 export async function listar(req, res) {
