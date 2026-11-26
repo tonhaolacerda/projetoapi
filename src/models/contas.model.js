@@ -4,14 +4,13 @@
 import { ObjectId } from 'mongodb';
 import { obterBanco } from '../config/database.js';
 
-// Atalho para a coleção "tarefas". Cada documento dela é uma tarefa.
 function colecao() {
   return obterBanco().collection('contas');
 }
 
-export async function buscarTodas() {
+export async function buscarTodas(filtro = {}) {
   // mongosh: db.tarefas.find()
-  return colecao().find().toArray();
+  return colecao().find(filtro).toArray();
 }
 
 export async function buscarPorId(id) {
@@ -23,9 +22,9 @@ export async function buscarPorId(id) {
   return colecao().findOne({ _id: new ObjectId(id) });
 }
 
-export async function inserir(tarefa) {
+export async function inserir(conta) {
   // mongosh: db.tarefas.insertOne({ titulo: "Estudar", concluida: false })
-  const resultado = await colecao().insertOne(tarefa);
+  const resultado = await colecao().insertOne(conta);
   return resultado.insertedId;
 }
 
@@ -43,7 +42,7 @@ export async function remover(id) {
   if (!ObjectId.isValid(id)) {
     return false;
   }
-  // mongosh: db.tarefas.deleteOne({ _id: ObjectId("65f1c2a9e4b0a1b2c3d4e5f6") })
+    // mongosh: db.tarefas.deleteOne({ _id: ObjectId("65f1c2a9e4b0a1b2c3d4e5f6") 
   const resultado = await colecao().deleteOne({ _id: new ObjectId(id) });
   return resultado.deletedCount > 0;
 }

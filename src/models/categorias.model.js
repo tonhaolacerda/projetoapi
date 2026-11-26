@@ -9,13 +9,13 @@ function colecao() {
   return obterBanco().collection('categorias');
 }
 
-export async function buscarTodas() {
+export async function buscarTodas(filtro = {}) {
   // mongosh: db.tarefas.find()
-  return colecao().find().toArray();
+  return colecao().find(filtro).toArray();
 }
 
+// ObjectId.isValid confere o formato antes da consulta: id inválido retorna null em vez de gerar erro.
 export async function buscarPorId(id) {
-  // ObjectId.isValid confere o formato antes da consulta. Um id inválido retorna null em vez de gerar erro.
   if (!ObjectId.isValid(id)) {
     return null;
   }
@@ -23,9 +23,9 @@ export async function buscarPorId(id) {
   return colecao().findOne({ _id: new ObjectId(id) });
 }
 
-export async function inserir(tarefa) {
+export async function inserir(categoria) {
   // mongosh: db.tarefas.insertOne({ titulo: "Estudar", concluida: false })
-  const resultado = await colecao().insertOne(tarefa);
+  const resultado = await colecao().insertOne(categoria);
   return resultado.insertedId;
 }
 
