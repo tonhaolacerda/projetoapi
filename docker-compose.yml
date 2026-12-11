@@ -1,0 +1,13 @@
+services:
+  mongo:
+    image: mongo:8
+    container_name: projetoapi
+    ports:
+      - "127.0.0.1:27017:27017"
+    volumes:
+      - projetoapi-data:/data/db
+    restart: unless-stopped
+
+volumes:
+  projetoapi-data:
+    name: projetoapi-data
