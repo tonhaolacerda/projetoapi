@@ -3,10 +3,10 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "db:up": "docker start projetoapi || docker run -d --name projetoapi -p 127.0.0.1:27017:27017 -v projetoapi-data:/data/db mongo:8",
-    "db:down": "docker stop projetoapi",
-    "db:logs": "docker logs -f projetoapi",
-    "db:reset": "docker rm -f projetoapi; docker volume rm projetoapi-data",
+    "db:up": "docker compose up -d",
+    "db:down": "docker compose down",
+    "db:logs": "docker compose logs -f mongo",
+    "db:reset": "docker compose down -v",
     "predev": "npm run db:up",
     "dev": "node --watch src/server.js",
     "start": "node src/server.js"
